@@ -5,7 +5,7 @@ load_dotenv(find_dotenv())
 
 is_debug = os.getenv("DEBUG", "True").strip().lower() in ("true", "1", "yes")
 
-if is_debug == "prod":
+if is_debug:
     from .prod import *
 else:
     from .dev import *
