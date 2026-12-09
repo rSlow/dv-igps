@@ -10,5 +10,12 @@
       <jdbc-url>jdbc:sqlite:C:\Users\MyodovMV\PycharmProjects\dv_igps\backend\db.sqlite3</jdbc-url>
       <working-dir>$ProjectFileDir$</working-dir>
     </data-source>
+    <data-source source="LOCAL" name="dv_igps_db@127.0.0.1" uuid="f07cb298-4dc0-4fa0-b8b9-e531c8663c86">
+      <driver-ref>postgresql</driver-ref>
+      <synchronize>true</synchronize>
+      <jdbc-driver>org.postgresql.Driver</jdbc-driver>
+      <jdbc-url>jdbc:postgresql://127.0.0.1:5432/dv_igps_db</jdbc-url>
+      <working-dir>$ProjectFileDir$</working-dir>
+    </data-source>
   </component>
 </project>
