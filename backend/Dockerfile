@@ -17,5 +17,5 @@ ENV PATH="/app/.venv/bin:$PATH"
 
 EXPOSE 8000
 
-# Указываем точный путь до manage.py согласно вашей структуре
-CMD ["python", "src/backend/manage.py", "runserver", "0.0.0.0:8000"]
+# Запуск через Gunicorn (обязательно добавьте gunicorn в pyproject.toml!)
+CMD ["gunicorn", "--chdir", "src/backend", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "3"]

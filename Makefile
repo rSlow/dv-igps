@@ -1,27 +1,35 @@
-.PHONY: start stop update reboot build logs
+.PHONY: start stop update reboot build logs init
 
-# Быстрый запуск уже собранных контейнеров
+# Переменная для профиля, чтобы не дублировать
+COMPOSE = docker compose --profile prod
+
+# Быстрый запуск уже собранных контейнеров (с профилем)
 start:
-	docker compose up -d
+	$(COMPOSE) up -d
 
 # Остановка и удаление контейнеров (включая удаленные из compose-файла)
 stop:
-	docker compose down --remove-orphans
+	$(COMPOSE) down --remove-orphans
 
 # Получение обновлений из Git, пересборка образов и перезапуск
 update:
 	git pull
-	docker compose up -d --build --remove-orphans
+	$(COMPOSE) up -d --build --remove-orphans
 	docker image prune -f
 
 # Перезапуск контейнеров
 reboot:
-	docker compose restart
+	$(COMPOSE) restart
 
 # Принудительная пересборка без git pull (удобно при локальных правках)
 build:
-	docker compose up -d --build --remove-orphans
+	$(COMPOSE) up -d --build --remove-orphans
 
-# Просмотр логов в реальном времени
+# Просмотр логов в реальном времени (будут видны логи всех сервисов профиля prod)
 logs:
-	docker compose logs -f
+	$(COMPOSE) logs -f
+
+# Опционально: запуск только утилитарного контейнера (миграции + статика)
+# Удобно, если код не менялся, а нужно просто обновить статику
+init:
+	docker compose --profile init run --rm backend-init
